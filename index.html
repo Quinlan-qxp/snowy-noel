@@ -34,7 +34,7 @@ dialog{text-align:center;max-height:86vh}dialog[open]{animation:rise .4s ease-ou
 <header><h1>Merry Christmas</h1><small>我和元宝，邀你一起装饰圣诞树</small></header>
 <button id="star" aria-label="点亮星星并播放音乐"></button>
 <button class=hit aria-label="红盒抽签" style="left:calc(50% - var(--r)*.64)" onclick="redBox()"></button><button class=hit aria-label="元宝的信" style="left:50%" onclick="letter()"></button><button class=hit aria-label="金盒挂饰" style="left:calc(50% + var(--r)*.64)" onclick="goldBox()"></button><footer>
-<button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells · 交响版</span></button>
+<div><button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells · 交响版 ▶</span></button> <a id="alt" style="color:#e9cc99;font-size:11px" href="./jingle.wav" target="_blank" rel="noopener">单独播放</a></div>
 <div id="hint">红盒抽签 · 元宝送信 · 金盒挂饰</div>
 <div id="net">正在连接共用树…</div></footer>
 </main>
@@ -215,72 +215,20 @@ bursts=bursts.filter(b=>b.life>0);
 requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-let ac,master,timer,next,index=0;
-const tune=[
-[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],
-[64,1],[67,1],[60,1.5],[62,.5],[64,4],
-[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],
-[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
-[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],
-[64,1],[67,1],[60,1.5],[62,.5],[64,4],
-[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],
-[67,1],[67,1],[65,1],[62,1],[60,4],[0,3]
-];
-function bell(n,time,vol,duration){
-if(!n)return;
-let freq=440*2**((n-69)/12);
-for(let [ratio,amp,decay] of [[1,1,1],[2,.27,.55],[3.01,.09,.3],[4.02,.04,.2]]){
-let osc=ac.createOscillator(),gain=ac.createGain();
-osc.frequency.value=freq*ratio;osc.type='sine';
-gain.gain.setValueAtTime(.0001,time);
-gain.gain.exponentialRampToValueAtTime(vol*amp,time+.012);
-gain.gain.exponentialRampToValueAtTime(.0001,time+duration*decay);
-osc.connect(gain);gain.connect(master);osc.start(time);osc.stop(time+duration+.05);
-}}
-let beat=0,round=0,waves={},jingles;
-function voice(n,t,d,level,kind,det=0){
-let o=ac.createOscillator(),amp=ac.createGain(),f=440*2**((n-69)/12);
-if(!waves[kind]){let h={bow:[0,1,.52,.32,.21,.23,.13,.08,.07,.03],horn:[0,1,.66,.62,.32,.19,.08],bass:[0,1,.5,.18,.1],flute:[0,1,.09,.18,.02]}[kind];waves[kind]=ac.createPeriodicWave(new Float32Array(h.length),Float32Array.from(h))}
-o.setPeriodicWave(waves[kind]);o.frequency.value=f;o.detune.value=det;
-let a=amp.gain;a.setValueAtTime(0,t);a.linearRampToValueAtTime(level,t+Math.min(.055,d*.25));a.linearRampToValueAtTime(level*.7,t+d*.78);a.exponentialRampToValueAtTime(.0001,t+d+.13);
-o.connect(amp);amp.connect(master);o.start(t);o.stop(t+d+.16)}
-function bells(t,v){if(!jingles){jingles=ac.createBuffer(1,Math.ceil(ac.sampleRate*.17),ac.sampleRate);let a=jingles.getChannelData(0);for(let i=0;i<a.length;i++){let x=i/ac.sampleRate;a[i]=(.55*(rand()-.5)+.2*Math.sin(32900*x)+.17*Math.sin(39780*x))*Math.exp(-28*x)}}let o=ac.createBufferSource(),gain=ac.createGain();o.buffer=jingles;gain.gain.value=v;o.connect(gain);gain.connect(master);o.start(t)}
-function schedule(){
-if(next<ac.currentTime)next=ac.currentTime+.02;
-while(next<ac.currentTime+.32){
-let [n,d]=tune[index],u=.296,bar=Math.floor(beat/4),full=bar>=8||round%2;
-if(n){
-voice(n+12,next,d*u*.91,.105,'bow',-5);voice(n+12,next+.009,d*u*.9,.082,'bow',6);
-voice(n,next,d*u*.88,full?.15:.085,'horn');voice(n+12,next+.016,d*u*.87,.064,'flute');
-if(beat%2===0)bell(n+12,next,.044,.96);
-for(let j=Math.ceil(beat);j<beat+d;j++){
-let t=next+(j-beat)*u,m=j%4,ch=[[36,52,55,60],[41,53,57,60],[43,50,55,59],[45,52,57,60]][[0,0,0,0,1,0,2,2,0,0,0,0,1,0,2,0][Math.floor(j/4)]||0];
-bells(t,m%2?.09:.16);bells(t+u*.5,.06);
-if(m%2===0){voice(ch[0]+(m===2?7:0),t,.45,.19,'bass');voice(ch[0]+12,t,.32,.09,'bow');for(let p of ch.slice(1))voice(p,t,.59,.046,'bow',-4)}
-else for(let p of ch.slice(1))voice(p,t,.17,full?.065:.044,'horn');
-}}
-next+=d*u;beat+=d;index=(index+1)%tune.length;if(index===0){beat=0;round++}
-}}
-async function toggle(){
-if(!ac){
-ac=new (window.AudioContext||window.webkitAudioContext)();
-master=ac.createGain();master.gain.value=.72;let limiter=ac.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=4;master.connect(limiter);limiter.connect(ac.destination);
-let hall=ac.createConvolver(),ir=ac.createBuffer(2,Math.floor(ac.sampleRate*1.65),ac.sampleRate);for(let i=0;i<2;i++){let x=ir.getChannelData(i);for(let j=0;j<x.length;j++)x[j]=(rand()*2-1)*(1-j/x.length)**3}hall.buffer=ir;let wet=ac.createGain();wet.gain.value=.23;master.connect(hall);hall.connect(wet);wet.connect(limiter);
-let delay=ac.createDelay(),echo=ac.createGain();delay.delayTime.value=.24;echo.gain.value=.16;
-master.connect(delay);delay.connect(echo);echo.connect(ac.destination);
-next=ac.currentTime+.06;
-}
-if(playing){
-clearInterval(timer);await ac.suspend();playing=false;
-}else{
-await ac.resume();playing=true;burst(cx,topY);
-if(next<ac.currentTime)next=ac.currentTime+.05;
-schedule();timer=setInterval(schedule,80);
-}
-document.getElementById('bars').classList.toggle('playing',playing);
-document.getElementById('label').textContent=playing?'Jingle Bells · 交响版  ·  Ⅱ':'Jingle Bells · 交响版  ·  ▷';
-
-}
+const song=document.createElement('audio');
+song.loop=true;song.preload='auto';song.setAttribute('playsinline','');song.src='./jingle.wav';document.body.appendChild(song);
+const label=document.getElementById('label'),bars=document.getElementById('bars'),alt=document.getElementById('alt');
+let watch;
+function display(on,text){playing=on;bars.classList.toggle('playing',on);label.textContent=text}
+function failed(){clearTimeout(watch);display(false,'点此重试播放');alt.hidden=false}
+song.onplaying=()=>{clearTimeout(watch);display(true,'Jingle Bells · 交响版 Ⅱ')};
+song.onpause=()=>{clearTimeout(watch);display(false,'Jingle Bells · 交响版 ▶')};
+song.onwaiting=()=>{if(!song.paused)display(false,'正在载入音乐…')};
+song.onerror=failed;
+function toggle(){
+if(playing&&!song.paused){song.pause();return}
+clearTimeout(watch);watch=setTimeout(()=>{if(!playing)failed()},5000);
+try{if(song.error)song.load();display(false,'正在载入音乐…');let start=song.play();if(start)start.catch(failed);burst(cx,topY)}catch{failed()}}
 document.getElementById('music').onclick=toggle;
 document.getElementById('star').onclick=toggle;
 let gold=false,red=false,bonus=false;
