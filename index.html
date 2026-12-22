@@ -26,7 +26,7 @@ footer{position:absolute;bottom:5%;width:100%;display:flex;align-items:center;fl
 @keyframes dance{to{height:15px}}
 dialog{background:#fff3da;color:#39251e;border:6px double #ac8245;padding:32px 20px;width:min(88%,395px);line-height:2;border-radius:5px}dialog::backdrop{background:#021314bf;backdrop-filter:blur(6px)}dialog p{letter-spacing:1px;margin:18px 0}dialog button{color:#852032;border-bottom:1px solid}em{color:#852032;font-size:26px}
 
-dialog{text-align:center;max-height:86vh}dialog[open]{animation:rise .4s ease-out}@keyframes rise{from{opacity:0;transform:translateY(20px)}}#scratch{position:relative;width:260px;height:84px;margin:18px auto;max-width:100%;display:grid;place-items:center;color:#872736;font-family:cursive;line-height:1.6}#scratch canvas{touch-action:none}#hint{letter-spacing:1px;font-size:12px}footer{bottom:3%;gap:8px}#music{padding:9px 20px}small{letter-spacing:2px;font-size:12px}.hit{position:absolute;top:72%;height:13%;min-height:44px;width:max(60px,calc(var(--r)*.58));transform:translateX(-50%)}.hit:focus-visible{outline:1px dotted gold}#music{background:#62162699}header{top:4%}h1{text-shadow:0 0 22px #ffda8b55}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.grid button{font:14px serif;padding:12px 0;border:1px solid #be925d80;border-radius:9px;background:#fff9eb}.grid button:hover{background:#f6dfb1}.grid b{display:block;font-size:25px;margin-bottom:5px}#net{font:11px sans-serif;color:#c5c4ac;letter-spacing:1px}footer{bottom:2%;gap:5px}#hint{cursor:pointer}#scratch{font-family:serif}dialog button{margin:0 7px}dialog{padding:22px 14px}#scratch canvas{border-radius:7px}#hint{min-height:16px}#music{padding:6px 16px}@media(max-height:650px){footer{gap:2px;bottom:1%}#music{font-size:12px;padding:3px 12px}header{top:2%}} </style><title>元宝的圣诞来信 · Merry Christmas</title>
+dialog{text-align:center;max-height:86vh}dialog[open]{animation:rise .4s ease-out}@keyframes rise{from{opacity:0;transform:translateY(20px)}}#scratch{position:relative;width:260px;height:84px;margin:18px auto;max-width:100%;display:grid;place-items:center;color:#872736;font-family:cursive;line-height:1.6}#scratch canvas{touch-action:none}#hint{letter-spacing:1px;font-size:12px}footer{bottom:3%;gap:8px}#music{padding:9px 20px}small{letter-spacing:2px;font-size:12px}.hit{position:absolute;top:72%;height:13%;min-height:44px;width:max(60px,calc(var(--r)*.58));transform:translateX(-50%)}.hit:focus-visible{outline:1px dotted gold}#music{background:#62162699}header{top:4%}h1{text-shadow:0 0 22px #ffda8b55}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.grid button{font:14px serif;padding:12px 0;border:1px solid #be925d80;border-radius:9px;background:#fff9eb}.grid button:hover{background:#f6dfb1}.grid b{display:block;font-size:25px;margin-bottom:5px}#net{font:11px sans-serif;color:#c5c4ac;letter-spacing:1px}footer{bottom:2%;gap:5px}#hint{cursor:pointer}#scratch{font-family:serif}dialog button{margin:0 7px}dialog{padding:22px 14px}#scratch canvas{border-radius:7px}#hint{min-height:16px}#music{padding:6px 16px}@media(max-height:650px){footer{gap:2px;bottom:1%}#music{font-size:12px;padding:3px 12px}header{top:2%}} input,textarea{font:16px serif;padding:12px;width:100%;border:1px solid #bc915a;border-radius:8px;margin:6px 0;background:#fffaf0;color:#432720}#words,#who{white-space:pre-wrap;overflow-wrap:anywhere}form button{margin-top:12px} </style><title>元宝的圣诞来信 · Merry Christmas</title>
 </head>
 <body>
 <main>
@@ -34,7 +34,7 @@ dialog{text-align:center;max-height:86vh}dialog[open]{animation:rise .4s ease-ou
 <header><h1>Merry Christmas</h1><small>我和元宝，邀你一起装饰圣诞树</small></header>
 <button id="star" aria-label="点亮星星并播放音乐"></button>
 <button class=hit aria-label="红盒抽签" style="left:calc(50% - var(--r)*.64)" onclick="redBox()"></button><button class=hit aria-label="元宝的信" style="left:50%" onclick="letter()"></button><button class=hit aria-label="金盒挂饰" style="left:calc(50% + var(--r)*.64)" onclick="goldBox()"></button><footer>
-<button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells</span></button>
+<button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells · 交响版</span></button>
 <div id="hint">红盒抽签 · 元宝送信 · 金盒挂饰</div>
 <div id="net">正在连接共用树…</div></footer>
 </main>
@@ -122,7 +122,7 @@ g.save();g.translate(11,-9);g.rotate(.48*Math.sin(t*5));fluff(8,-5,9,5,honey);fl
 fluff(0,-14,13,13,honey);fluff(0,-12,8,9,cream);
 for(let d of [-1,1])fluff(9*d,-3,5,3,cream);
 oval(0,-21,14,4,'#922439');g.translate(0,-33);g.rotate(.085*Math.sin(t*1.6));
-for(let d of [-1,1]){g.save();g.translate(d*15,-1);g.rotate(-d*.33);fluff(0,0,5.5,11,ear);g.restore()}
+for(let d of [-1,1]){g.save();g.scale(d,1);path('#c58241',4,-9,15,-23,18,-22,18,-5,12,2);path('#ffdb98',5,-9,16,-22,17,-4);path('#b66b50',8,-9,15,-18,15,-5);for(let j=0;j<13;j++)path('#ebae62',16,-21+j,19+(j%3)*.4,-19+j,16,-17+j);g.restore()}
 fluff(0,0,16,14.5,honey);fluff(0,5,11,7,cream);
 for(let d of [-1,1]){let y=Math.sin(t*1.8)>.994?.45:3;oval(7*d,-1,2.7,y,'#2a1611');if(y>1){oval(7*d-.8,-2,1,1,'white');oval(7*d+.9,0,.45,.45,'#ffdfad')}}
 oval(0,4,3.6,2.6,'#311914');oval(-.8,3,1.1,.5,'#996852');g.fillStyle='#fff5de';g.fillRect(-12,8,24,14);path('#f1dcba',-12,22,0,13,12,22);path('#fff9e9',-12,8,12,8,0,17);oval(0,16,3,3,'#982237');sparkle(0,16,1.8,'#ffdb8f');g.restore()}
@@ -237,25 +237,35 @@ gain.gain.exponentialRampToValueAtTime(vol*amp,time+.012);
 gain.gain.exponentialRampToValueAtTime(.0001,time+duration*decay);
 osc.connect(gain);gain.connect(master);osc.start(time);osc.stop(time+duration+.05);
 }}
-let beat=0;
+let beat=0,round=0,waves={},jingles;
+function voice(n,t,d,level,kind,det=0){
+let o=ac.createOscillator(),amp=ac.createGain(),f=440*2**((n-69)/12);
+if(!waves[kind]){let h={bow:[0,1,.52,.32,.21,.23,.13,.08,.07,.03],horn:[0,1,.66,.62,.32,.19,.08],bass:[0,1,.5,.18,.1],flute:[0,1,.09,.18,.02]}[kind];waves[kind]=ac.createPeriodicWave(new Float32Array(h.length),Float32Array.from(h))}
+o.setPeriodicWave(waves[kind]);o.frequency.value=f;o.detune.value=det;
+let a=amp.gain;a.setValueAtTime(0,t);a.linearRampToValueAtTime(level,t+Math.min(.055,d*.25));a.linearRampToValueAtTime(level*.7,t+d*.78);a.exponentialRampToValueAtTime(.0001,t+d+.13);
+o.connect(amp);amp.connect(master);o.start(t);o.stop(t+d+.16)}
+function bells(t,v){if(!jingles){jingles=ac.createBuffer(1,Math.ceil(ac.sampleRate*.17),ac.sampleRate);let a=jingles.getChannelData(0);for(let i=0;i<a.length;i++){let x=i/ac.sampleRate;a[i]=(.55*(rand()-.5)+.2*Math.sin(32900*x)+.17*Math.sin(39780*x))*Math.exp(-28*x)}}let o=ac.createBufferSource(),gain=ac.createGain();o.buffer=jingles;gain.gain.value=v;o.connect(gain);gain.connect(master);o.start(t)}
 function schedule(){
-while(next<ac.currentTime+.3){
-let [n,d]=tune[index];
+if(next<ac.currentTime)next=ac.currentTime+.02;
+while(next<ac.currentTime+.32){
+let [n,d]=tune[index],u=.296,bar=Math.floor(beat/4),full=bar>=8||round%2;
 if(n){
-bell(n+12,next,.115,1.5);
-bell(n,next,.032,1.9);
-if(beat%2===0){
-let root=n===65?41:n===62?43:36;
-bell(root+12,next,.047,2.2);
-bell(root+19,next+.09,.023,1.6);
+voice(n+12,next,d*u*.91,.105,'bow',-5);voice(n+12,next+.009,d*u*.9,.082,'bow',6);
+voice(n,next,d*u*.88,full?.15:.085,'horn');voice(n+12,next+.016,d*u*.87,.064,'flute');
+if(beat%2===0)bell(n+12,next,.044,.96);
+for(let j=Math.ceil(beat);j<beat+d;j++){
+let t=next+(j-beat)*u,m=j%4,ch=[[36,52,55,60],[41,53,57,60],[43,50,55,59],[45,52,57,60]][[0,0,0,0,1,0,2,2,0,0,0,0,1,0,2,0][Math.floor(j/4)]||0];
+bells(t,m%2?.09:.16);bells(t+u*.5,.06);
+if(m%2===0){voice(ch[0]+(m===2?7:0),t,.45,.19,'bass');voice(ch[0]+12,t,.32,.09,'bow');for(let p of ch.slice(1))voice(p,t,.59,.046,'bow',-4)}
+else for(let p of ch.slice(1))voice(p,t,.17,full?.065:.044,'horn');
 }}
-next+=d*.35;beat+=d;index=(index+1)%tune.length;
-if(index===0)beat=0;
+next+=d*u;beat+=d;index=(index+1)%tune.length;if(index===0){beat=0;round++}
 }}
 async function toggle(){
 if(!ac){
 ac=new (window.AudioContext||window.webkitAudioContext)();
-master=ac.createGain();master.gain.value=.72;master.connect(ac.destination);
+master=ac.createGain();master.gain.value=.72;let limiter=ac.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=4;master.connect(limiter);limiter.connect(ac.destination);
+let hall=ac.createConvolver(),ir=ac.createBuffer(2,Math.floor(ac.sampleRate*1.65),ac.sampleRate);for(let i=0;i<2;i++){let x=ir.getChannelData(i);for(let j=0;j<x.length;j++)x[j]=(rand()*2-1)*(1-j/x.length)**3}hall.buffer=ir;let wet=ac.createGain();wet.gain.value=.23;master.connect(hall);hall.connect(wet);wet.connect(limiter);
 let delay=ac.createDelay(),echo=ac.createGain();delay.delayTime.value=.24;echo.gain.value=.16;
 master.connect(delay);delay.connect(echo);echo.connect(ac.destination);
 next=ac.currentTime+.06;
@@ -268,7 +278,7 @@ if(next<ac.currentTime)next=ac.currentTime+.05;
 schedule();timer=setInterval(schedule,80);
 }
 document.getElementById('bars').classList.toggle('playing',playing);
-document.getElementById('label').textContent=playing?'Jingle Bells  ·  Ⅱ':'Jingle Bells  ·  ▷';
+document.getElementById('label').textContent=playing?'Jingle Bells · 交响版  ·  Ⅱ':'Jingle Bells · 交响版  ·  ▷';
 
 }
 document.getElementById('music').onclick=toggle;
@@ -292,29 +302,41 @@ function redBox(){menu('冬日刮刮乐','挑一份你最想收到的祝福',the
 let names=['星星','绣球','圣诞袜','铃铛','蝴蝶结','雪花','小熊','礼物','爱心'],icons=['⭐','🔴','🧦','🔔','🎀','❄️','🧸','🎁','❤️'],choice=-1;
 const net=document.querySelector('#net'),placed=new Map(),pending=new Map(),topic='noel/79dc81c63952e6ae1025/v1/',slots=[];
 for(let row=0;row<9;row++){let y=.17+.095*row,n=row+2;for(let j=0;j<n;j++)slots.push([(2*(j+.5)/n-1)*y*.92,y])}
-function goldBox(){menu('圣诞挂饰盒','选一件，再点树上的金色圆圈。<br>只共享挂饰与位置，所有访客可见。',names,icons,i=>{choice=i;hint.textContent='点金圈挂上'+names[i]+' · 点此取消';state()})}
+function goldBox(){if(count()>=3)return show('三件都挂好啦','<p>点树上的挂饰，读读大家的留言吧。</p>','回到树下',()=>box.close());menu('圣诞挂饰盒','选一件，再点树上的金色圆圈。<br>每个浏览器最多 3 件，已挂 '+count()+' 件。<br>点已挂的装饰可以读留言。',names,icons,i=>{choice=i;hint.textContent='点金圈挂上'+names[i]+' · 点此取消';state()})}
 function cancel(){choice=-1;hint.textContent='红盒抽签 · 元宝送信 · 金盒挂饰'}
 hint.onclick=cancel;
 function paint(t){g.save();g.textAlign='center';g.textBaseline='middle';let r=Math.min(15,R*.083);slots.forEach(([u,v],i)=>{let x=cx+R*u,y=topY+H*v,k=pending.get(i)??placed.get(i);if(k===undefined){if(choice>=0){dot(x,y,r*.86,'#331e0ccb');g.strokeStyle='#ffdf9b';g.lineWidth=1.4;g.stroke();sparkle(x,y,r*.48,'#ffe8a1')}return}
 g.save();g.translate(x,y-r*1.5);g.rotate(.09*Math.sin(t*1.7+i));g.fillStyle='#f6d699';g.fillRect(-.65,0,1.3,r);g.translate(0,r*1.5);halo(0,0,r*2,'#ffb74f',.48);if(k===1){let b=g.createRadialGradient(-r*.4,-r*.45,0,0,0,r);b.addColorStop(0,'#fffbe6');b.addColorStop(.32,'#e7444d');b.addColorStop(1,'#680d24');dot(0,0,r,b);g.fillStyle='#ffda92';g.fillRect(-r,-1,2*r,2);sparkle(0,0,r*.52,'#fff5bc')}else{g.font=(r*1.75)+'px Apple Color Emoji,Segoe UI Emoji,sans-serif';g.fillText(icons[k],0,0)}g.restore()});g.restore()}
-c.addEventListener('click',e=>{if(choice<0)return;let id=-1,min=Math.max(23,R*.13);slots.forEach(([x,y],i)=>{let d=Math.hypot(e.offsetX-cx-x*R,e.offsetY-topY-y*H);if(d<min&&!placed.has(i)&&!pending.has(i)){id=i;min=d}});if(id<0)return;pending.set(id,choice);cancel();gold=true;save();send(id);state();if(red&&!bonus)finish()})
+const notes=new Map();let mineId=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');
+try{mineId=localStorage.getItem(topic+'me')||mineId;localStorage.setItem(topic+'me',mineId)}catch{}
+const count=()=>[...notes.values()].filter(v=>v[1]===mineId).length;
+function valid(i,v){return Number.isInteger(i)&&slots[i]&&Array.isArray(v)&&v.length===4&&Number.isInteger(v[0])&&icons[v[0]]&&typeof v[1]==='string'&&/^[a-f0-9]{16}$/.test(v[1])&&typeof v[2]==='string'&&v[2].length<=12&&typeof v[3]==='string'&&v[3].length<=80}
+function remember(){try{localStorage.setItem(topic+'cards',JSON.stringify([...notes]))}catch{}}
+function merge(i,v){if(!valid(i,v))return;let old=notes.get(i);if(old&&old[1]<=v[1])return;notes.set(i,v);placed.set(i,v[0]);remember()}
+try{for(let [i,v] of JSON.parse(localStorage.getItem(topic+'cards')||'[]'))merge(i,v)}catch{}
+function readCard(i){let v=notes.get(i);show(icons[placed.get(i)??pending.get(i)]+' 圣诞留言','<p id="words"></p><strong id="who"></strong><br>','回到树下',()=>box.close());document.querySelector('#words').textContent=v?.[3]||'这件挂饰没有留下文字。';document.querySelector('#who').textContent=v?.[2]||'圣诞小精灵'}
+function compose(id,k){box.innerHTML='<small>CHRISTMAS POST</small><br><em>'+icons[k]+' 写给树下的朋友</em><form><input aria-label="昵称" placeholder="你的昵称 · 最多12字" maxlength="12" required><textarea aria-label="留言" rows="3" maxlength="80" placeholder="想说的话 · 最多80字" required></textarea><div style="font-size:12px">昵称和留言通过公共服务公开同步，可能被他人保存。请勿填写隐私信息。</div><button type="button" onclick="box.close()">取消</button><button>公开挂上 · 第'+(count()+1)+'件</button></form>';let form=box.querySelector('form'),a=form.querySelector('input'),b=form.querySelector('textarea');try{a.value=localStorage.getItem(topic+'nick')||''}catch{};box.showModal();form.onsubmit=e=>{e.preventDefault();a.value=a.value.trim();b.value=b.value.trim();if(!form.reportValidity())return;box.close();if(placed.has(id)||pending.has(id)||count()>=3){show('换个位置吧','<p>这个位置刚被选走，或你的名额已用完。</p>','回到树下',()=>box.close());return}
+try{localStorage.setItem(topic+'nick',a.value)}catch{}
+notes.set(id,[k,mineId,a.value,b.value]);remember();pending.set(id,k);gold=true;save();send(id);state();if(red&&!bonus)finish()}}
+c.addEventListener('click',e=>{let id=-1,min=Math.max(20,R*.12);slots.forEach(([x,y],i)=>{let d=Math.hypot(e.offsetX-cx-x*R,e.offsetY-topY-y*H);if(d<min&&((placed.has(i)||pending.has(i))===(choice<0))){id=i;min=d}});if(id<0)return;if(choice<0)return readCard(id);let k=choice;cancel();compose(id,k)})
 let online=false,ws,seq=2;
-function state(){net.textContent=(online?'已联机': '正在重连')+' · '+placed.size+'/54 件挂饰'+(pending.size?' · '+pending.size+' 件待同步':placed.size===54?' · 树已挂满':'')}
+function state(){net.textContent=(online?'已联机': '正在重连')+' · '+placed.size+'/54 · 点挂饰读留言'+(pending.size?' · '+pending.size+' 件待同步':placed.size===54?' · 树已挂满':'')}
 function save(){try{localStorage.setItem(topic+"tree",JSON.stringify([...placed]));localStorage.setItem(topic,JSON.stringify([...pending]))}catch{}}
 try{for(let [i,k] of JSON.parse(localStorage.getItem(topic)||'[]'))if(slots[i]&&icons[k])pending.set(i,k)}catch{}
 try{for(let [i,k] of JSON.parse(localStorage.getItem(topic+'tree')||'[]'))if(slots[i]&&icons[k])placed.set(i,k)}catch{}
 let lastReply=0;
-function snapshot(){if(!online||ws.readyState!==1||!placed.size)return;packet(49,[...str(topic+'tree'),...slots.map((_,j)=>48+(placed.get(j)??9))])}
-const enc=new TextEncoder(),dec=new TextDecoder(),str=x=>[0,x.length,...enc.encode(x)],packet=(a,b)=>ws.send(Uint8Array.from([a,b.length,...b]));
-function send(i){if(online&&ws.readyState===1&&pending.has(i)){let n=++seq;packet(51,[...str(topic+i),n>>8,n&255,48+pending.get(i)])}}
+function snapshot(){if(!online||ws.readyState!==1||!placed.size)return;if(notes.size)packet(49,[...str(topic+'cards'),...enc.encode(JSON.stringify([...notes]))]);packet(49,[...str(topic+'tree'),...slots.map((_,j)=>48+(placed.get(j)??9))])}
+const enc=new TextEncoder(),dec=new TextDecoder(),str=x=>[0,x.length,...enc.encode(x)],packet=(a,b)=>{let n=b.length,l=[];do{l.push(n%128+(n>=128?128:0));n=Math.floor(n/128)}while(n);if(ws.readyState===1)ws.send(Uint8Array.from([a,...l,...b]))};
+function send(i){if(online&&ws.readyState===1&&pending.has(i)){let n=++seq;packet(51,[...str(topic+i),n>>8,n&255,48+pending.get(i)]);if(notes.has(i))packet(49,[...str(topic+"m"+i),...enc.encode(JSON.stringify(notes.get(i)))])}}
 function connect(){let sock=ws=new WebSocket('wss://broker.emqx.io:8084/mqtt','mqtt');sock.binaryType='arraybuffer';let timeout=setTimeout(()=>{if(!online)sock.close()},13000);
 sock.onopen=()=>packet(16,[...str('MQTT'),4,2,0,45,...str('ny'+Math.random().toString(36).slice(2))]);
-sock.onmessage=e=>{let a=new Uint8Array(e.data);for(let p=0;p<a.length;){let type=a[p++],len=a[p++];if(len>127||p+len>a.length)return;let b=a.slice(p,p+len);p+=len;
+sock.onmessage=e=>{let a=new Uint8Array(e.data);for(let p=0;p<a.length;){let type=a[p++],len=a[p++];if(len>127){let next=a[p++];len=(len&127)+128*(next&127);if(next>127)len+=16384*a[p++]}if(len>40000||p+len>a.length)return;let b=a.slice(p,p+len);p+=len;
 if(type===32&&b[1]===0)packet(130,[0,1,...str(topic+'+'),0]);
 if(type===144&&b[2]===0){online=true;state();packet(48,[...str(topic+"hi"),49]);setTimeout(snapshot,1800);setTimeout(()=>pending.forEach((_,i)=>send(i)),1200)}
 if(type>>4===3){let n=b[0]*256+b[1],name=dec.decode(b.slice(2,n+2)),i=Number(name.slice(topic.length)),k=b[n+2]-48;if(name===topic+'hi'&&Date.now()-lastReply>1000){lastReply=Date.now();setTimeout(snapshot,Math.random()*600);continue}
+if(name===topic+'cards'||name.startsWith(topic+'m')){try{let v=JSON.parse(dec.decode(b.slice(n+2)));if(name===topic+'cards'){if(Array.isArray(v)&&v.length<=54)for(let pair of v)if(Array.isArray(pair))merge(pair[0],pair[1])}else merge(Number(name.slice(topic.length+1)),v);save();state()}catch{}continue}
 if(name===topic+'tree'&&b.length===n+56){for(let j=0;j<54;j++){let item=b[n+2+j]-48;if(icons[item]&&!placed.has(j)&&!pending.has(j))placed.set(j,item)}save();state();continue}
-if(name!==topic+i||!slots[i]||!icons[k]||b.length!==n+3)continue;let mine=pending.has(i);placed.set(i,k);pending.delete(i);if(mine)setTimeout(snapshot,300);save();state()}}};
+if(name!==topic+i||!slots[i]||!icons[k]||b.length!==n+3)continue;let mine=pending.has(i);placed.set(i,notes.get(i)?.[0]??k);pending.delete(i);if(mine)setTimeout(snapshot,300);save();state()}}};
 sock.onclose=()=>{clearTimeout(timeout);online=false;state();setTimeout(connect,4500)}}
 setInterval(()=>{if(online&&ws.readyState===1){packet(192,[]);pending.forEach((_,i)=>send(i))}},18000);connect();
 function scratch(i){show(themes[i]+'签','<p>用手指擦掉金粉，看看抽中了什么。</p><div id="scratch">'+pick(i)+'<canvas width="520" height="168"></canvas></div>','直接揭晓',()=>{f.remove();done()});let f=box.querySelector('canvas'),q=f.getContext('2d'),btn=box.querySelector('button'),cells=new Set();
