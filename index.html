@@ -34,7 +34,7 @@ dialog{text-align:center;max-height:86vh}dialog[open]{animation:rise .4s ease-ou
 <header><h1>Merry Christmas</h1><small>我和元宝，邀你一起装饰圣诞树</small></header>
 <button id="star" aria-label="点亮星星并播放音乐"></button>
 <button class=hit aria-label="红盒抽签" style="left:calc(50% - var(--r)*.64)" onclick="redBox()"></button><button class=hit aria-label="元宝的信" style="left:50%" onclick="letter()"></button><button class=hit aria-label="金盒挂饰" style="left:calc(50% + var(--r)*.64)" onclick="goldBox()"></button><footer>
-<div><button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells · 交响版 ▶</span></button> <a id="alt" style="color:#e9cc99;font-size:11px" href="./jingle.wav" target="_blank" rel="noopener">单独播放</a></div>
+<div><button id="music"><span id="bars"><i></i><i></i><i></i><i></i></span><span id="label">Jingle Bells · 交响版 ▶</span></button></div>
 <div id="hint">红盒抽签 · 元宝送信 · 金盒挂饰</div>
 <div id="net">正在连接共用树…</div></footer>
 </main>
@@ -217,10 +217,10 @@ requestAnimationFrame(frame);
 requestAnimationFrame(frame);
 const song=document.createElement('audio');
 song.loop=true;song.preload='auto';song.setAttribute('playsinline','');song.src='./jingle.wav';document.body.appendChild(song);
-const label=document.getElementById('label'),bars=document.getElementById('bars'),alt=document.getElementById('alt');
+const label=document.getElementById('label'),bars=document.getElementById('bars');
 let watch;
 function display(on,text){playing=on;bars.classList.toggle('playing',on);label.textContent=text}
-function failed(){clearTimeout(watch);display(false,'点此重试播放');alt.hidden=false}
+function failed(){clearTimeout(watch);display(false,'点此重试播放')}
 song.onplaying=()=>{clearTimeout(watch);display(true,'Jingle Bells · 交响版 Ⅱ')};
 song.onpause=()=>{clearTimeout(watch);display(false,'Jingle Bells · 交响版 ▶')};
 song.onwaiting=()=>{if(!song.paused)display(false,'正在载入音乐…')};
